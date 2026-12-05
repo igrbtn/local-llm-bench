@@ -1,0 +1,12 @@
+[project]
+name = "local-llm-bench"
+version = "0.1.0"
+description = "Reproducible benchmarks of local LLMs: speed, accuracy, context window"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest~=8.3", "ruff~=0.8"]
+
+[tool.ruff]
+line-length = 120

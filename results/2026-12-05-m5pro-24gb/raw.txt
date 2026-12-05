@@ -1,0 +1,153 @@
+
+######## Q2_K first run, ctx 32768 f16 (q2_results.txt)
+
+Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf 4393913760 / 4393913760
+Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf 23459811904 / 23459811904
+== buffers
+load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+load_tensors:  MTL0_Mapped model buffer size =   168.03 MiB
+load_tensors:  MTL0_Mapped model buffer size = 11218.41 MiB
+load_tensors:  MTL0_Mapped model buffer size =  1891.66 MiB
+load_tensors:  MTL0_Mapped model buffer size =  1783.34 MiB
+load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+llama_kv_cache:       MTL0 KV buffer size =   640.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =   160.00 MiB
+sched_reserve:       MTL0 compute buffer size =   208.45 MiB
+sched_reserve:        CPU compute buffer size =    28.60 MiB
+mtmd_context:       MTL0 compute buffer size =   248.10 MiB
+mtmd_context:        CPU compute buffer size =    24.93 MiB
+== memory after load: System-wide memory free percentage: 5%
+== short (thinking off, 400 tok)
+wall 7.1s | prompt 42 tok 180 t/s | gen 384 tok 55.7 t/s
+== needle ~11k
+wall 12.3s | prompt 10917 tok 942 t/s | gen 36 tok 53.2 t/s
+Ключ **ZEBRA-42** указан у сервера **srv-0250** (стойка R10, юнит 40).
+== needle ~22k
+wall 24.0s | prompt 21797 tok 929 t/s | gen 23 tok 51.6 t/s
+У сервера **srv-0500** указан ключ: **ZEBRA-42**.
+== memory: System-wide memory free percentage: 6%
+== swapouts during run: 6185 MB
+
+######## Q2_K context sweep (ctx_results.txt)
+
+===== ctx=131072 kv=f16 needle_entries=5800
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (17203 = 13356 +    3263 +     583) +      -17202 |
+llama_kv_cache:       MTL0 KV buffer size =  2560.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =   640.00 MiB
+sched_reserve:       MTL0 compute buffer size =   583.83 MiB
+sched_reserve:        CPU compute buffer size =    74.00 MiB
+memory after load: System-wide memory free percentage: 5%
+wall 388.4s | prompt 126266 tok 326 t/s | gen 19 tok 25.1 t/s
+У сервера srv-2900 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 7%
+swapouts: 42721 MB
+===== ctx=262144 kv=f16 needle_entries=11700
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (17159 =  9612 +    6463 +    1084) +      -17159 |
+llama_kv_cache:       MTL0 KV buffer size =  5120.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =  1280.00 MiB
+sched_reserve:       MTL0 compute buffer size =  1084.33 MiB
+sched_reserve:        CPU compute buffer size =    87.88 MiB
+memory after load: System-wide memory free percentage: 5%
+memory after run: System-wide memory free percentage: 7%
+swapouts: 998940 MB
+===== ctx=65536 kv=f16 needle_entries=2900
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (17058 = 15061 +    1663 +     333) +      -17057 |
+llama_kv_cache:       MTL0 KV buffer size =  1280.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =   320.00 MiB
+sched_reserve:       MTL0 compute buffer size =   333.58 MiB
+sched_reserve:        CPU compute buffer size =    37.07 MiB
+memory after load: System-wide memory free percentage: 10%
+wall 72.6s | prompt 63158 tok 875 t/s | gen 19 tok 49.3 t/s
+У сервера srv-1450 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 10%
+swapouts: 0 MB
+===== ctx=131072 kv=q8_0 needle_entries=5800
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (17153 = 14744 +    1768 +     640) +      -17152 |
+llama_kv_cache:       MTL0 KV buffer size =  1360.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =   340.00 MiB
+sched_reserve:       MTL0 compute buffer size =   639.67 MiB
+sched_reserve:        CPU compute buffer size =    54.00 MiB
+memory after load: System-wide memory free percentage: 8%
+wall 163.7s | prompt 126266 tok 774 t/s | gen 19 tok 40.7 t/s
+У сервера srv-2900 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 6%
+swapouts: 281 MB
+
+######## Comparison runs (cmp_results.txt)
+
+######## Qwen4-35B-A3B Q2_K, llama.cpp, ctx 65536 f16
+SPEED: gen 400 tok 55.2 t/s, ttft 0.25s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+FAIL | Какой день недели был 5 декабря 2026 года? Ответь  -> Понедельник
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 15/16, total 4s, 73 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+FAIL | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 16:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 15/16, total 22s, 1077 gen tokens, 2262 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 9s (849 t/s) | gen 53.4 t/s | Ключ **ZEBRA-42** указан у сервера **srv-0170** (стойка R10, юнит 2).
+NEEDLE 680 entries: OK | prompt 14842 tok, ttft 16s (925 t/s) | gen 50.6 t/s | У сервера **srv-0340** указан ключ: **ZEBRA-42**.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 33s (896 t/s) | gen 51.6 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+NEEDLE 2700 entries: OK | prompt 58800 tok, ttft 68s (870 t/s) | gen 49.9 t/s | У сервера srv-1350 указан ключ ZEBRA-42.
+######## qwen3.8-27b, LM Studio MLX
+== ctx=8192
+load failed at ctx=8192
+Model 'lmstudio-e44712b605437e7a60e1e1b09fb2b73a3d35a1b85d2562fbe3fd93bc4c2eb7d0' (15.70GB) does not fit under the dynamic memory ceiling (15.12GB). Close other apps to free RAM (macOS and other apps leave oMLX 15.12GB of the 21.00GB static cap, and oMLX itself uses 382.67MB of that), raise memory_guard_tier (safe → balanced → aggressive), or use a smaller model.
+######## qwen3.8-27b MLX 4bit, oMLX standalone, memory-guard balanced
+######## qwen3.8-27b MLX 4bit, oMLX standalone, memory-guard balanced
+######## qwen3.8-27b MLX 4bit, oMLX standalone, memory-guard aggressive
+SPEED: gen 385 tok 16.9 t/s, ttft 46.33s
+memory after load: System-wide memory free percentage: 16%
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+FAIL | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.63
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12
+FAIL | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис ->
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 311s, 5026 gen tokens, 16898 reasoning chars
+needle 340 failed
+POST /v1/chat/completions → 400: oMLX prefill memory guard rejected this prompt: Prefill would require ~16.87 GB peak (current 16.03 GB + KV+SDPA 870.11 MB) but the prefill limit is 16.45 GB (dynamic ceiling 16.96 GB - safety margin 521.13 MB). Close other apps to free RAM (macOS and other apps leave oMLX 16.96 GB of the 22.50 GB static cap, and oMLX itself uses 16.03 GB of that), raise memory_gua
