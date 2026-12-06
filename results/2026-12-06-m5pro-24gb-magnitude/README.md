@@ -5,7 +5,7 @@ Same machine and bench as [2026-12-05-m5pro-24gb](../2026-12-05-m5pro-24gb/READM
 
 - Engine: [Magnitude](https://github.com/magnitudedev/magnitude) 0.3.19, CLI only, `magnitude serve` on loopback.
 - Model: `unsloth/Qwen4-35B-A3B-GGUF` UD-Q4_K_XL, 36.2 GB in two shards (24.7 GB weights + 11.5 GB n-gram table).
-- Drafter: none. Magnitude turned it off itself ("not faster on this computer").
+- Drafter: none. Magnitude turned it off itself ("not faster on this computer"). Drafters were compared in a separate run below.
 - Magnitude's own placement plan before loading: 9.8 GB in unified memory, 14.2 GB streamed from SSD,
   11.6 GB stays on SSD; estimated decode ~36 tok/s. This is the engine's estimate, not a measurement.
 
@@ -42,6 +42,20 @@ actually available depends on free memory (about 11 KB of context memory per tok
 With the VM running, the 256k request was refused up front (HTTP 400 `context_exceeds_memory`:
 2.8 GB needed, 0.56 GB available). For comparison, Q2_K on llama.cpp at 262k gave 58 t/s prefill
 and about 1 TB of swap writes in an hour.
+
+## Drafters (speculative decoding)
+
+Separate run after midnight, nothing else heavy running. Same model, needles at 7.4k and 29k only.
+
+| Drafter | 400-token answer | Quiz off / on | Quiz with thinking, total | Needle 7.4k / 29k, gen on ~15-token answers |
+|---|---|---|---|---|
+| none | 21.2 t/s | 14/16 / 16/16 | 55 s | 14.0 / 14.9 t/s |
+| DFlash2 (`magnitudedev/Qwen4-35B-A3B-GGUF`, 790 MB) | 27.3 t/s (+29%) | 14/16 / 16/16 | 45 s | 12.5 / 10.6 t/s |
+| built-in MTP heads of the Unsloth GGUF | failed to load: internal load failure in the head graph, every request HTTP 409 | - | - | - |
+
+DFlash2 pays off on long answers and does nothing for accuracy; on answers of a dozen tokens it is slower.
+The no-drafter number (21.2 t/s) is below the first run (25.0 t/s), which may have shared the machine
+with a 4 GB VM; treat the spread as run-to-run noise of about 15%.
 
 ## Takeaway
 

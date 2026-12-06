@@ -55,3 +55,32 @@ swapouts during run: 0 MB
 ##### earlier 126k run (a 4 GB VM was running, 255k refused: context_exceeds_memory)
 NEEDLE 5800 entries: OK | prompt 126266 tok, ttft 316s (399 t/s) | gen 16.0 t/s | У сервера srv-2900 ключ: ZEBRA-42.
 swapouts during run: 1314 MB
+
+##### drafter run
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8 drafter=none
+memory after load: System-wide memory free percentage: 82%
+SPEED: gen 399 tok 21.2 t/s, ttft 60.55s
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+FAIL | Какой день недели был 5 декабря 2026 года? Ответь  -> Среда
+QUALITY thinking=off: 14/16, total 10s, 77 gen tokens, 0 reasoning chars
+QUALITY thinking=on: 16/16, total 55s, 965 gen tokens, 1869 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 7s (1044 t/s) | gen 14.0 t/s | У сервера srv-0170 указан ключ: ZEBRA-42.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 43s (685 t/s) | gen 14.9 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 24%
+swapouts during run: 1526 MB
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8 drafter=built-in
+memory after load: System-wide memory free percentage: 80%
+memory after run: System-wide memory free percentage: 80%
+swapouts during run: 0 MB
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8 drafter=magnitudedev/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-DFlash2-BF16.gguf
+memory after load: System-wide memory free percentage: 80%
+SPEED: gen 400 tok 27.3 t/s, ttft 36.10s
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+FAIL | Какой день недели был 5 декабря 2026 года? Ответь  -> Среда
+QUALITY thinking=off: 14/16, total 99s, 77 gen tokens, 0 reasoning chars
+QUALITY thinking=on: 16/16, total 45s, 879 gen tokens, 1769 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 7s (1130 t/s) | gen 12.5 t/s | У сервера srv-0170 указан ключ: ZEBRA-42.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 41s (720 t/s) | gen 10.6 t/s | У сервера srv-0675 указан ключ: ZEBRA-42.
+memory after run: System-wide memory free percentage: 26%
+swapouts during run: 664 MB
+built-in MTP: every request HTTP 409, engine log: internal load failure: native head program ... attention_project argument 6 representation mismatch
