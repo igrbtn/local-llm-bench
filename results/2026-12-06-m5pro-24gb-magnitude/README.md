@@ -1,0 +1,37 @@
+# Qwen4-35B-A3B Q4 on Magnitude, MacBook Pro M5 Pro 24 GB (2026-12-06)
+
+Can a 4-bit Qwen4-35B-A3B run on a 24 GB Mac if the engine streams experts from the SSD?
+Same machine and bench as [2026-12-05-m5pro-24gb](../2026-12-05-m5pro-24gb/README.md).
+
+- Engine: [Magnitude](https://github.com/magnitudedev/magnitude) 0.3.19, CLI only, `magnitude serve` on loopback.
+- Model: `unsloth/Qwen4-35B-A3B-GGUF` UD-Q4_K_XL, 36.2 GB in two shards (24.7 GB weights + 11.5 GB n-gram table).
+- Drafter: none. Magnitude turned it off itself ("not faster on this computer").
+- Magnitude's own placement plan before loading: 9.8 GB in unified memory, 14.2 GB streamed from SSD,
+  11.6 GB stays on SSD; estimated decode ~36 tok/s. This is the engine's estimate, not a measurement.
+
+## Results
+
+| Test | Magnitude, UD-Q4_K_XL | llama.cpp, Q2_K (previous run) |
+|---|---|---|
+| Quiz, thinking off | 14/16 | 15/16 |
+| Quiz, thinking on | 16/16 | 15/16 |
+| Generation, 400-token answer | 25.0 t/s | 52-56 t/s at 32k, 41 t/s at 128k q8_0 |
+| Prefill, 7.4k tokens | 1020 t/s | ~930 t/s |
+| Prefill, 29k tokens | 710 t/s | ~875 t/s (64k f16 config) |
+| Prefill, 87k tokens | 466 t/s, ttft 187 s | 774 t/s at 126k (128k q8_0 config) |
+| Needle found | 3/3 (7.4k, 29k, 87k) | yes, up to 126k |
+| Swapouts during the run | 2 MB | ~0 to 0.3 GB |
+
+Generation inside the needle runs read 13.9-14.7 t/s, but those answers are about 15 tokens long,
+so treat them as noisy. The first speed request also waited for the model to load (ttft 99 s).
+
+For reference, the same 4-bit class through llama.cpp mmap (Q4_K_M, previous run) gave 21 t/s generation,
+63 t/s prefill and heavy swap.
+
+## Takeaway
+
+Expert streaming makes Q4 usable on 24 GB: no swap, quiz on par or better than Q2_K, about half the
+generation speed of Q2_K. Q2_K on llama.cpp stays the faster choice; Q4 on Magnitude is the more
+accurate one. Single run, one machine.
+
+Raw output: [raw.txt](raw.txt).

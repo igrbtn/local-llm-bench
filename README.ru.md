@@ -11,6 +11,7 @@
 | Дата | Железо | Модели | Отчёт |
 |---|---|---|---|
 | 2026-12-05 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B (Q2_K, Q4_K_M), Qwen3.8-27B MLX 4bit | [results/2026-12-05-m5pro-24gb](results/2026-12-05-m5pro-24gb/README.md) (EN) |
+| 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL on Magnitude (SSD expert streaming) | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) (EN) |
 
 Коротко для Mac на 24 GB: **Qwen4-35B-A3B Q2_K, контекст 128k, KV-кэш q8_0**. Генерация 41-55 t/s, обработка промпта ~770-930 t/s, «иголку» на 126k токенов находит без свопа. Q4_K_M и всё, что больше 128k, в память Metal не помещается, и скорость падает в разы.
 
@@ -43,7 +44,7 @@ llama-server -m Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf --lazy-mode auto \
 
 ## Запуск
 
-Нужно: Python 3.10+, `llama-server` (llama.cpp) или LM Studio с движком oMLX, macOS для счётчиков памяти.
+Нужно: Python 3.10+, `llama-server` (llama.cpp), LM Studio с движком oMLX или Magnitude, macOS для счётчиков памяти.
 
 ```bash
 # один конфиг на llama.cpp: скорость, точность, иголки
@@ -55,11 +56,15 @@ CTX=131072 KV=q8_0 NEEDLES="340 1350 5800" \
 MODEL_DIR=~/.lmstudio/models/lmstudio-community/Qwen3.8-27B-MLX-4bit GUARD=aggressive \
   scripts/run_omlx.sh results/my-run.txt
 
+# GGUF под Magnitude (подкачка экспертов с SSD); сначала запустите `magnitude serve`
+MODEL_ID=<id из magnitude models list> NEEDLES="340 1350 4000" \
+  scripts/run_magnitude.sh results/my-run.txt
+
 # или напрямую против любого запущенного сервера
 python3 bench/bench.py --base-url http://127.0.0.1:8080 --model local needle --entries 5800
 ```
 
-Размеры иголки: 340 строк около 7.4k токенов, 1350 около 29k, 2900 около 63k, 5800 около 126k, 11700 около 255k.
+Размеры иголки: 340 строк около 7.4k токенов, 1350 около 29k, 2900 около 63k, 4000 около 87k, 5800 около 126k, 11700 около 255k.
 
 Тесты: `python3 -m pytest -q`.
 

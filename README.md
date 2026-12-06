@@ -11,6 +11,7 @@ Everything talks to an OpenAI-compatible endpoint, so the same suite runs agains
 | Date | Hardware | Models | Report |
 |---|---|---|---|
 | 2026-12-05 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B (Q2_K, Q4_K_M), Qwen3.8-27B MLX 4bit | [results/2026-12-05-m5pro-24gb](results/2026-12-05-m5pro-24gb/README.md) |
+| 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL on Magnitude (SSD expert streaming) | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) |
 
 Short version for a 24 GB Mac: **Qwen4-35B-A3B Q2_K, 128k context, q8_0 KV cache** gives 41-55 t/s generation, ~770-930 t/s prompt processing and finds a needle at 126k tokens without swapping. Q4_K_M and anything past 128k do not fit into Metal memory and fall off a cliff.
 
@@ -32,7 +33,7 @@ Prompts are in Russian (the author's working language); scoring does not depend 
 
 ## Running
 
-Requirements: Python 3.10+, `llama-server` (llama.cpp) or LM Studio with the oMLX engine, macOS for the memory counters.
+Requirements: Python 3.10+, `llama-server` (llama.cpp), LM Studio with the oMLX engine or Magnitude, macOS for the memory counters.
 
 ```bash
 # one config on llama.cpp: speed, quality, needles
@@ -44,13 +45,17 @@ CTX=131072 KV=q8_0 NEEDLES="340 1350 5800" \
 MODEL_DIR=~/.lmstudio/models/lmstudio-community/Qwen3.8-27B-MLX-4bit GUARD=aggressive \
   scripts/run_omlx.sh results/my-run.txt
 
+# a GGUF served by Magnitude (expert streaming from SSD); start `magnitude serve` first
+MODEL_ID=<id from magnitude models list> NEEDLES="340 1350 4000" \
+  scripts/run_magnitude.sh results/my-run.txt
+
 # or call the benchmark directly against any running server
 python3 bench/bench.py --base-url http://127.0.0.1:8080 --model local speed
 python3 bench/bench.py --base-url http://127.0.0.1:8080 --model local quality --thinking on
 python3 bench/bench.py --base-url http://127.0.0.1:8080 --model local needle --entries 5800
 ```
 
-Needle sizes: 340 entries is about 7.4k tokens, 1350 about 29k, 2900 about 63k, 5800 about 126k, 11700 about 255k.
+Needle sizes: 340 entries is about 7.4k tokens, 1350 about 29k, 2900 about 63k, 4000 about 87k, 5800 about 126k, 11700 about 255k.
 
 Tests: `python3 -m pytest -q`.
 

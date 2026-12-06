@@ -1,0 +1,46 @@
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8 drafter=default
+Load requested for local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8.
+Check progress: magnitude models show local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8
+load time: 0 s
+  Active model    Qwen4 35B A3B (UD-Q4_K_XL) - Loading
+memory after load: System-wide memory free percentage: 81%
+SPEED: gen 400 tok 25.0 t/s, ttft 98.78s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> **10.20.10.127**
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> **12 бит**
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+FAIL | Какой день недели был 5 декабря 2026 года? Ответь  -> Среда
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> **CVM**
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 14/16, total 14s, 77 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> **24 TB**
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 69s, 1142 gen tokens, 2308 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 7s (1020 t/s) | gen 13.9 t/s | У сервера srv-0170 указан ключ: ZEBRA-42.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 41s (710 t/s) | gen 14.7 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+NEEDLE 4000 entries: OK | prompt 87090 tok, ttft 187s (466 t/s) | gen 14.3 t/s | У сервера srv-2000 указан ключ: ZEBRA-42.
+memory after run: System-wide memory free percentage: 22%
+swapouts during run: 2 MB

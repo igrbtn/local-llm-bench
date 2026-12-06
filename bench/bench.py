@@ -12,7 +12,7 @@ import sys
 import time
 import urllib.request
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # (question, accepted answers). Questions are in Russian on purpose: the author's working language.
 QUESTIONS = [
