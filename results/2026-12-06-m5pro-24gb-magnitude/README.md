@@ -28,10 +28,26 @@ so treat them as noisy. The first speed request also waited for the model to loa
 For reference, the same 4-bit class through llama.cpp mmap (Q4_K_M, previous run) gave 21 t/s generation,
 63 t/s prefill and heavy swap.
 
+## Long context
+
+Magnitude advertises 512K served context for this model. That is the model's ceiling; the context
+actually available depends on free memory (about 11 KB of context memory per token in the engine's log).
+
+| Needle | Result | Prefill | ttft | Generation | Swapouts |
+|---|---|---|---|---|---|
+| 126k tokens | found | 399 t/s | 316 s | 16.0 t/s | 1.3 GB (a 4 GB VM was running) |
+| 256k tokens | found | 261 t/s | 981 s | 12.2 t/s | 0 MB |
+| 512k tokens | failed: the engine could not allocate 0.85 GB for the context, empty answer | - | - | - | - |
+
+With the VM running, the 256k request was refused up front (HTTP 400 `context_exceeds_memory`:
+2.8 GB needed, 0.56 GB available). For comparison, Q2_K on llama.cpp at 262k gave 58 t/s prefill
+and about 1 TB of swap writes in an hour.
+
 ## Takeaway
 
 Expert streaming makes Q4 usable on 24 GB: no swap, quiz on par or better than Q2_K, about half the
 generation speed of Q2_K. Q2_K on llama.cpp stays the faster choice; Q4 on Magnitude is the more
-accurate one. Single run, one machine.
+accurate one and reaches 256k context without swap, where llama.cpp thrashed. 512k does not fit in 24 GB.
+Single run, one machine.
 
 Raw output: [raw.txt](raw.txt).

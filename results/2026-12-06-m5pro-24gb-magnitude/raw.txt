@@ -44,3 +44,14 @@ NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 41s (710 t/s) | gen 14.7 t/s | 
 NEEDLE 4000 entries: OK | prompt 87090 tok, ttft 187s (466 t/s) | gen 14.3 t/s | У сервера srv-2000 указан ключ: ZEBRA-42.
 memory after run: System-wide memory free percentage: 22%
 swapouts during run: 2 MB
+
+##### long-context run, VM stopped
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q4_k_m:d5a8fa3058a8 drafter=default
+memory after load: System-wide memory free percentage: 33%
+NEEDLE 11700 entries: OK | prompt 256360 tok, ttft 981s (261 t/s) | gen 12.2 t/s | У сервера srv-5850 ключ ZEBRA-42.
+NEEDLE 23400 entries: FAIL | prompt 0 tok, ttft 1s (0 t/s) | gen 0.0 t/s | 
+memory after run: System-wide memory free percentage: 27%
+swapouts during run: 0 MB
+##### earlier 126k run (a 4 GB VM was running, 255k refused: context_exceeds_memory)
+NEEDLE 5800 entries: OK | prompt 126266 tok, ttft 316s (399 t/s) | gen 16.0 t/s | У сервера srv-2900 ключ: ZEBRA-42.
+swapouts during run: 1314 MB
