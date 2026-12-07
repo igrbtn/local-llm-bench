@@ -11,11 +11,11 @@ Everything talks to an OpenAI-compatible endpoint, so the same suite runs agains
 | Date | Hardware | Models | Report |
 |---|---|---|---|
 | 2026-12-05 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B (Q2_K, Q4_K_M), Qwen3.8-27B MLX 4bit | [results/2026-12-05-m5pro-24gb](results/2026-12-05-m5pro-24gb/README.md) |
-| 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL on Magnitude (SSD expert streaming), context up to 256k | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) |
+| 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL and Q2_K on Magnitude (SSD expert streaming), drafters, context up to 256k | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) |
 
 Short version for a 24 GB Mac: **Qwen4-35B-A3B Q2_K, 128k context, q8_0 KV cache** gives 41-55 t/s generation, ~770-930 t/s prompt processing and finds a needle at 126k tokens without swapping. On llama.cpp, Q4_K_M and anything past 128k do not fit into Metal memory and fall off a cliff.
 
-If accuracy matters more than speed: **UD-Q4_K_XL on [Magnitude](https://github.com/magnitudedev/magnitude)**, which streams experts from the SSD. 16/16 on the quiz with thinking, 25 t/s generation, needle found at 256k (261 t/s prefill, 16 min to first token) without swap; 512k does not fit.
+If accuracy matters more than speed: **UD-Q4_K_XL on [Magnitude](https://github.com/magnitudedev/magnitude)**, which streams experts from the SSD. 16/16 on the quiz with thinking, 25 t/s generation, needle found at 256k (261 t/s prefill, 16 min to first token) without swap; 512k does not fit. Q2_K on Magnitude gives 33 t/s and also reaches 256k (15 t/s generation, a few GB of swap). The DFlash2 drafter adds 29% on Q4 and nothing on Q2_K.
 
 ```bash
 llama-server -m Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf --lazy-mode auto \

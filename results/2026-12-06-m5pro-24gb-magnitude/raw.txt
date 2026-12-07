@@ -84,3 +84,156 @@ NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 41s (720 t/s) | gen 10.6 t/s | 
 memory after run: System-wide memory free percentage: 26%
 swapouts during run: 664 MB
 built-in MTP: every request HTTP 409, engine log: internal load failure: native head program ... attention_project argument 6 representation mismatch
+
+# 2026-12-07: Q2_K (ggml-org) on Magnitude; first pass ran during model load, see README
+start 2026-12-07 11:05:57
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q2_k:3bce9f711bbd drafter=none
+Turned off the drafter for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Load requested for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Check progress: magnitude models show local:qwen4-35b-a3b-q2_k:3bce9f711bbd
+load time: 0 s
+  Active model    Qwen4 35B A3B (Q2_K) - Loading
+memory after load: System-wide memory free percentage: 82%
+SPEED: gen 375 tok 3.7 t/s, ttft 105.31s
+FAIL | Сколько будет 17*23+19? -> 408
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> **10.20.10.127**
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 14/16, total 22s, 73 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 174s, 994 gen tokens, 1885 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 14s (531 t/s) | gen 8.2 t/s | Ключ **ZEBRA-42** указан у сервера **srv-0170** (стойка R10, юнит 2).
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 68s (432 t/s) | gen 19.2 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 28%
+swapouts during run: 945 MB
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q2_k:3bce9f711bbd drafter=built-in
+This drafter isn't available for this model.
+Load requested for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Check progress: magnitude models show local:qwen4-35b-a3b-q2_k:3bce9f711bbd
+load time: 0 s
+  Active model    Qwen4 35B A3B (Q2_K) - Loading
+memory after load: System-wide memory free percentage: 71%
+SPEED: gen 400 tok 33.2 t/s, ttft 33.00s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 15/16, total 6s, 71 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> **24 TB**
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+FAIL | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 16:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 15/16, total 51s, 973 gen tokens, 1951 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 6s (1155 t/s) | gen 21.9 t/s | У сервера **srv-0170** указан ключ: **ZEBRA-42**.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 39s (755 t/s) | gen 22.5 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 19%
+swapouts during run: 1560 MB
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q2_k:3bce9f711bbd drafter=magnitudedev/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-DFlash2-BF16.gguf
+Drafter for local:qwen4-35b-a3b-q2_k:3bce9f711bbd: magnitudedev/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-DFlash2-BF16.gguf.
+Load requested for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Check progress: magnitude models show local:qwen4-35b-a3b-q2_k:3bce9f711bbd
+load time: 1 s
+  Active model    Qwen4 35B A3B (Q2_K) - Loading
+memory after load: System-wide memory free percentage: 79%
+SPEED: gen 392 tok 33.9 t/s, ttft 80.84s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> **10.20.10.127**
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 15/16, total 8s, 73 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 48s, 842 gen tokens, 1742 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 7s (1092 t/s) | gen 12.2 t/s | У сервера **srv-0170** указан ключ: **ZEBRA-42**.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 39s (747 t/s) | gen 16.1 t/s | У сервера srv-0675 указан ключ: ZEBRA-42.
+memory after run: System-wide memory free percentage: 37%
+swapouts during run: 1906 MB
+===== magnitude 0.3.19 | model=local:qwen4-35b-a3b-q2_k:3bce9f711bbd drafter=none
+Turned off the drafter for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Load requested for local:qwen4-35b-a3b-q2_k:3bce9f711bbd.
+Check progress: magnitude models show local:qwen4-35b-a3b-q2_k:3bce9f711bbd
+load time: 0 s
+  Active model    Qwen4 35B A3B (Q2_K) - Loading
+memory after load: System-wide memory free percentage: 76%
+NEEDLE 4000 entries: OK | prompt 87090 tok, ttft 199s (437 t/s) | gen 21.6 t/s | У сервера srv-2000 указан ключ: ZEBRA-42.
+NEEDLE 5800 entries: OK | prompt 126266 tok, ttft 315s (401 t/s) | gen 22.4 t/s | У сервера srv-2900 указан ключ ZEBRA-42.
+NEEDLE 11700 entries: OK | prompt 256360 tok, ttft 953s (269 t/s) | gen 15.3 t/s | У сервера srv-5850 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 33%
+swapouts during run: 2769 MB

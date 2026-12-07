@@ -23,6 +23,9 @@ fi
 SW0=$(swapouts)
 T0=$(date +%s)
 $MAG models load "$MODEL_ID" >> "$OUT" 2>&1 || { echo "load failed" >> "$OUT"; exit 1; }
+# load returns while weights are still being read; benchmarking then would measure the disk
+i=0
+while $MAG status 2>&1 | grep -q 'Active model.*Loading' && [ $i -lt 300 ]; do sleep 2; i=$((i + 1)); done
 echo "load time: $(( $(date +%s) - T0 )) s" >> "$OUT"
 $MAG status 2>&1 | grep -iE 'active model|context|placement|memory' >> "$OUT"
 echo "memory after load: $(memory_pressure | tail -1)" >> "$OUT"
