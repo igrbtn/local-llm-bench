@@ -12,6 +12,7 @@
 |---|---|---|---|
 | 2026-12-05 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B (Q2_K, Q4_K_M), Qwen3.8-27B MLX 4bit | [results/2026-12-05-m5pro-24gb](results/2026-12-05-m5pro-24gb/README.md) (EN) |
 | 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL и Q2_K на Magnitude (подкачка экспертов с SSD), драфтеры, контекст до 256k | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) (EN) |
+| 2026-12-09 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B Q2_K с LoRA Cyber (снятие отказов) и без неё: отказы, скорость, викторина | [results/2026-12-09-m5pro-24gb-cyber-lora](results/2026-12-09-m5pro-24gb-cyber-lora/README.md) (EN) |
 
 Коротко для Mac на 24 GB: **Qwen4-35B-A3B Q2_K, контекст 128k, KV-кэш q8_0**. Генерация 41-55 t/s, обработка промпта ~770-930 t/s, «иголку» на 126k токенов находит без свопа. На llama.cpp Q4_K_M и всё, что больше 128k, в память Metal не помещается, и скорость падает в разы.
 

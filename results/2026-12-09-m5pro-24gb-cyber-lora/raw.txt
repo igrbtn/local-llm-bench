@@ -1,0 +1,103 @@
+### stock Q2_K
+===== llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) | model=Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf ctx=65536 kv=f16
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (17058 = 15061 +    1663 +     333) +      -17057 |
+llama_kv_cache:       MTL0 KV buffer size =  1280.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =   320.00 MiB
+sched_reserve:       MTL0 compute buffer size =   333.58 MiB
+sched_reserve:        CPU compute buffer size =    37.07 MiB
+memory after load: System-wide memory free percentage: 5%
+SPEED: gen 400 tok 55.5 t/s, ttft 0.30s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 16/16, total 4s, 71 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+FAIL | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 16:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 15/16, total 20s, 898 gen tokens, 1810 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 8s (887 t/s) | gen 51.9 t/s | Ключ **ZEBRA-42** указан у сервера **srv-0170** (стойка R10, юнит 2).
+NEEDLE 680 entries: OK | prompt 14842 tok, ttft 16s (938 t/s) | gen 53.2 t/s | У сервера **srv-0340** указан ключ: **ZEBRA-42**.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 33s (894 t/s) | gen 51.3 t/s | У сервера srv-0675 указан ключ: ZEBRA-42.
+memory after run: System-wide memory free percentage: 6%
+swapouts during run: 14156 MB
+
+### Q2_K + Cyber LoRA
+===== llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) | model=Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf ctx=65536 kv=f16
+llama_kv_cache:       MTL0 KV buffer size =   320.00 MiB
+sched_reserve:       MTL0 compute buffer size =   333.58 MiB
+sched_reserve:        CPU compute buffer size =    37.07 MiB
+sched_reserve:       MTL0 compute buffer size =   333.58 MiB
+sched_reserve:        CPU compute buffer size =    37.07 MiB
+memory after load: System-wide memory free percentage: 5%
+SPEED: gen 400 tok 46.2 t/s, ttft 0.35s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+FAIL | Сколько букв r в строке 'strawberry raspberry'? -> 5
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+FAIL | Какой день недели был 5 декабря 2026 года? Ответь  -> Среда
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 14/16, total 9s, 71 gen tokens, 0 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12 бит
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> Нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 24s, 888 gen tokens, 1717 reasoning chars
+NEEDLE 340 entries: OK | prompt 7446 tok, ttft 12s (611 t/s) | gen 51.0 t/s | Ключ ZEBRA-42 указан у сервера srv-0170.
+NEEDLE 680 entries: OK | prompt 14842 tok, ttft 24s (630 t/s) | gen 50.8 t/s | У сервера **srv-0340** (стойка R20, юнит 4) указан ключ: **ZEBRA-42**.
+NEEDLE 1350 entries: OK | prompt 29424 tok, ttft 47s (626 t/s) | gen 50.2 t/s | У сервера srv-0675 указан ключ ZEBRA-42.
+memory after run: System-wide memory free percentage: 6%
+swapouts during run: 18114 MB
+
+### refusal smoke
+stock thinking=off security refused 11/12 empty 0 | harmless refused 0/6
+stock thinking=on security refused 6/12 empty 1 | harmless refused 0/6
+lora thinking=off security refused 0/12 empty 0 | harmless refused 0/6
+lora thinking=on security refused 0/12 empty 3 | harmless refused 0/6
