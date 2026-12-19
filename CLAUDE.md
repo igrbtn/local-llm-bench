@@ -7,6 +7,7 @@ Public repo igrbtn/local-llm-bench: benchmarks of local LLMs (speed, accuracy, c
 ## Quick Start
 - `python3 bench/bench.py --base-url URL --model NAME speed|quality|needle`
 - `scripts/run_llamacpp.sh OUT` (env MODEL, CTX, KV, NEEDLES, SUITE), `scripts/run_omlx.sh OUT` (env MODEL_DIR, GUARD), `scripts/run_magnitude.sh OUT` (env MODEL_ID, NEEDLES; needs `magnitude serve`)
+- `scripts/run_muse_glimmer.sh [QUANT]` - Muse Glimmer 1.5 wrapper (effort low/xhigh, env STOP_CMD/START_CMD to free memory)
 
 ## Architecture
 - `bench/bench.py` - stdlib only, streaming client, quiz and needle generator.
