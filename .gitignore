@@ -5,3 +5,4 @@ __pycache__/
 *.gguf
 *.safetensors
 .env*
+*.mem.*.log
