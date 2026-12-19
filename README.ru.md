@@ -74,6 +74,7 @@ python3 bench/bench.py --base-url http://127.0.0.1:8080 --model local needle --e
 ## Заметки
 
 - Thinking у Qwen4 в llama.cpp выключается через `enable_thinking: false`; `reasoning_effort: off` конфликтует с настройкой сервера по умолчанию и даёт HTTP 500.
+- Модели, которые рассуждают всегда и принимают уровень (Muse Glimmer: `reasoning_effort` low/medium/high/xhigh, по умолчанию xhigh), запускать с `--effort-off low --effort-on xhigh` в bench.py или `EFFORT_OFF=low EFFORT_ON=xhigh` для runner'а; иначе "thinking off" всё равно рассуждает на xhigh.
 - Для моделей у границы лимита Metal не ставьте `-ngl 99`, пусть llama.cpp сам подберёт слои.
 - Следите за свопом: конфиг, который не влез, может за час записать на SSD сотни гигабайт.
 

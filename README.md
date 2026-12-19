@@ -65,6 +65,7 @@ Tests: `python3 -m pytest -q`.
 ## Notes
 
 - Pass `enable_thinking: false` to turn thinking off on Qwen4 in llama.cpp; `reasoning_effort: off` conflicts with the server's default and returns HTTP 500.
+- Models that always reason and take a level instead (Muse Glimmer: `reasoning_effort` low/medium/high/xhigh, default xhigh) need `--effort-off low --effort-on xhigh` in bench.py, or `EFFORT_OFF=low EFFORT_ON=xhigh` for the runner; otherwise "thinking off" still reasons at xhigh.
 - Do not use `-ngl 99` for models that are near the Metal limit; let llama.cpp fit the layers.
 - Watch the swap counter: a config that does not fit can write hundreds of GB to the SSD in an hour.
 

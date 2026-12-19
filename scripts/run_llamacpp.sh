@@ -15,6 +15,8 @@
 #   PORT     server port (default 8089)
 #   EXTRA    extra llama-server args, e.g. "--mmproj /path/mmproj.gguf";
 #            low-RAM MoE: "--cpu-moe --moe-cache-mib 2048" keeps experts in mmap on SSD
+#   EFFORT_OFF / EFFORT_ON  reasoning_effort for thinking off/on runs, for models that always
+#            reason and take a level instead of enable_thinking (Muse Glimmer: low / xhigh)
 #
 # Also logs peak footprint / RSS of the server and SSD page-ins (OUT.mem.<ts>.log has samples).
 set -u
@@ -29,6 +31,8 @@ EXTRA=${EXTRA:-}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 LOG=${OUT%.txt}.server.log
 BENCH="python3 $HERE/bench/bench.py --base-url http://127.0.0.1:$PORT --model local"
+[ -n "${EFFORT_OFF:-}" ] && BENCH="$BENCH --effort-off $EFFORT_OFF"
+[ -n "${EFFORT_ON:-}" ] && BENCH="$BENCH --effort-on $EFFORT_ON"
 
 swapouts() { vm_stat | awk '/Swapouts/ {gsub("\\.","",$2); print $2}'; }
 pageins() { vm_stat | awk '/Pageins/ {gsub("\\.","",$2); print $2}'; }

@@ -24,8 +24,10 @@ def test_needle_is_unique_and_in_the_middle():
 
 
 class _FakeServer(BaseHTTPRequestHandler):
+    bodies = []
+
     def do_POST(self):
-        self.rfile.read(int(self.headers["Content-Length"]))
+        _FakeServer.bodies.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -48,3 +50,20 @@ def test_needle_end_to_end_against_fake_server(capsys):
     out = capsys.readouterr().out
     assert "NEEDLE 500 entries: OK" in out
     assert "prompt 100 tok" in out
+
+
+def test_effort_off_is_sent_as_reasoning_effort():
+    _FakeServer.bodies.clear()
+    srv = HTTPServer(("127.0.0.1", 0), _FakeServer)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        bench.main(["--base-url", "http://127.0.0.1:%d" % srv.server_port, "--effort-off", "low",
+                    "needle", "--entries", "50"])
+        bench.main(["--base-url", "http://127.0.0.1:%d" % srv.server_port, "needle", "--entries", "50"])
+    finally:
+        srv.shutdown()
+    with_effort, without = _FakeServer.bodies
+    assert with_effort["chat_template_kwargs"] == {"enable_thinking": False, "reasoning_effort": "low"}
+    assert with_effort["max_tokens"] > 60
+    assert without["chat_template_kwargs"] == {"enable_thinking": False}
+    assert without["max_tokens"] == 60

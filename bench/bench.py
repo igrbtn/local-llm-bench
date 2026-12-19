@@ -12,7 +12,7 @@ import sys
 import time
 import urllib.request
 
-__version__ = "0.2.4"
+__version__ = "0.3.0"
 
 # (question, accepted answers). Questions are in Russian on purpose: the author's working language.
 QUESTIONS = [
@@ -59,10 +59,18 @@ def needle_prompt(entries):
     return "".join(lines) + question, "srv-%04d" % target
 
 
+# Models without an on/off switch (Muse Glimmer: reasoning_effort low..xhigh, always reasons)
+# get an effort level per mode instead; set from --effort-off / --effort-on.
+EFFORT = {False: None, True: None}
+
+
 def chat(base, model, messages, max_tokens, thinking, timeout=7200):
+    kwargs = {"enable_thinking": thinking}
+    if EFFORT[thinking]:
+        kwargs["reasoning_effort"] = EFFORT[thinking]
     body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.2,
             "stream": True, "stream_options": {"include_usage": True},
-            "chat_template_kwargs": {"enable_thinking": thinking}}
+            "chat_template_kwargs": kwargs}
     req = urllib.request.Request(base.rstrip("/") + "/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     t0 = time.time()
@@ -96,7 +104,7 @@ def chat(base, model, messages, max_tokens, thinking, timeout=7200):
 
 
 def cmd_speed(a):
-    r = chat(a.base_url, a.model, [{"role": "user", "content": SPEED_PROMPT}], 400, False)
+    r = chat(a.base_url, a.model, [{"role": "user", "content": SPEED_PROMPT}], 2000 if EFFORT[False] else 400, False)
     print("SPEED: gen %d tok %.1f t/s, ttft %.2fs" % (r["gen_tok"], r["gen_tps"], r["ttft"]))
 
 
@@ -106,7 +114,7 @@ def cmd_quality(a):
     t0 = time.time()
     for q, answers in QUESTIONS:
         r = chat(a.base_url, a.model, [{"role": "user", "content": q + ANSWER_ONLY}],
-                 6000 if thinking else 200, thinking)
+                 6000 if thinking or EFFORT[False] else 200, thinking)
         hit = is_correct(r["text"], answers)
         ok += hit
         gen += r["gen_tok"]
@@ -118,7 +126,7 @@ def cmd_quality(a):
 
 def cmd_needle(a):
     prompt, server = needle_prompt(a.entries)
-    r = chat(a.base_url, a.model, [{"role": "user", "content": prompt}], 60, False)
+    r = chat(a.base_url, a.model, [{"role": "user", "content": prompt}], 2000 if EFFORT[False] else 60, False)
     hit = server in r["text"] and NEEDLE_KEY in r["text"]
     print("NEEDLE %d entries: %s | prompt %d tok, ttft %.0fs (%.0f t/s) | gen %.1f t/s | %s" % (
         a.entries, "OK" if hit else "FAIL", r["prompt_tok"], r["ttft"], r["pp_tps"], r["gen_tps"],
@@ -129,6 +137,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--base-url", default="http://127.0.0.1:8080")
     p.add_argument("--model", default="local")
+    p.add_argument("--effort-off", help="reasoning_effort sent for thinking=off runs (e.g. low)")
+    p.add_argument("--effort-on", help="reasoning_effort sent for thinking=on runs (e.g. xhigh)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("speed")
     q = sub.add_parser("quality")
@@ -136,6 +146,7 @@ def main(argv=None):
     n = sub.add_parser("needle")
     n.add_argument("--entries", type=int, required=True)
     a = p.parse_args(argv)
+    EFFORT[False], EFFORT[True] = a.effort_off, a.effort_on
     {"speed": cmd_speed, "quality": cmd_quality, "needle": cmd_needle}[a.cmd](a)
 
 
