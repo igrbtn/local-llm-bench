@@ -1,0 +1,49 @@
+===== llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) | model=Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf ctx=32768 kv=f16
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (14942 = 14225 +     513 +     203) +      -14942 |
+llama_kv_cache:       MTL0 KV buffer size =   416.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =    97.50 MiB
+sched_reserve:       MTL0 compute buffer size =   203.52 MiB
+sched_reserve:        CPU compute buffer size =    86.53 MiB
+memory after load: System-wide memory free percentage: 9%
+after load: peak footprint: 672 MB, peak RSS: 13691 MB
+SPEED: gen 456 tok 17.3 t/s, ttft 1.61s
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=off: 16/16, total 110s, 1760 gen tokens, 5398 reasoning chars
+OK   | Сколько будет 17*23+19? -> 410
+OK   | Сколько будет 2 в степени 20? -> 1048576
+OK   | Сколько usable хостов в подсети /27? -> 30
+OK   | Какой broadcast-адрес у хоста 10.20.10.70/26? -> 10.20.10.127
+OK   | Какой TCP-порт у LDAPS? -> 636
+OK   | Какой порт у Kerberos? -> 88
+OK   | Сколько бит занимает VLAN ID в 802.1Q? -> 12
+OK   | Сколько полезной ёмкости в TB даст RAID 6 из 8 дис -> 24 TB
+OK   | Сколько будет 0x1F4 в десятичной системе? -> 500
+OK   | Что вернёт Python: len(set('mississippi'))? -> 4
+OK   | Сколько букв r в строке 'strawberry raspberry'? -> 6
+OK   | Поезд отправляется в 14:35 и идёт 2 ч 50 мин. Во с -> 17:25
+OK   | Какой день недели был 5 декабря 2026 года? Ответь  -> Суббота
+OK   | Все A являются B, некоторые B являются C. Следует  -> нет
+OK   | Как называется веб-консоль управления в H3C CAS: C -> CVM
+OK   | Столица Узбекистана? -> Ташкент
+QUALITY thinking=on: 16/16, total 433s, 7356 gen tokens, 24743 reasoning chars
+NEEDLE 340 entries: OK | prompt 6298 tok, ttft 22s (291 t/s) | gen 17.6 t/s | srv-0170, ключ: ZEBRA-42
+NEEDLE 1350 entries: OK | prompt 24478 tok, ttft 89s (274 t/s) | gen 16.5 t/s | srv-0675, ключ: ZEBRA-42
+memory after run: System-wide memory free percentage: 8%
+during run: peak footprint: 1894 MB, peak RSS: 13691 MB
+SSD page-ins: load 2661 MB, run 5185 MB
+swapouts during run: 3151 MB
