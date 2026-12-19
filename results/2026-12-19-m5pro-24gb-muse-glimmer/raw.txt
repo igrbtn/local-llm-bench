@@ -47,3 +47,17 @@ memory after run: System-wide memory free percentage: 8%
 during run: peak footprint: 1894 MB, peak RSS: 13691 MB
 SSD page-ins: load 2661 MB, run 5185 MB
 swapouts during run: 3151 MB
+===== llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) | model=Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf ctx=131072 kv=f16
+common_memory_breakdown_print: |   - MTL0 (Apple M5 Pro) | 18186 = 18185 + (16330 = 14225 +    1761 +     343) +      -16329 |
+llama_kv_cache:       MTL0 KV buffer size =  1664.00 MiB
+llama_kv_cache:       MTL0 KV buffer size =    97.50 MiB
+sched_reserve:       MTL0 compute buffer size =   343.08 MiB
+sched_reserve:        CPU compute buffer size =   182.53 MiB
+memory after load: System-wide memory free percentage: 6%
+after load: peak footprint: 1974 MB, peak RSS: 9827 MB
+NEEDLE 2900 entries: OK | prompt 52378 tok, ttft 205s (255 t/s) | gen 15.6 t/s | srv-1450, ключ: ZEBRA-42
+NEEDLE 6500 entries: OK | prompt 117178 tok, ttft 554s (211 t/s) | gen 13.2 t/s | srv-3250, ключ: ZEBRA-42
+memory after run: System-wide memory free percentage: 7%
+during run: peak footprint: 2418 MB, peak RSS: 9827 MB
+SSD page-ins: load 28733 MB, run 19434 MB
+swapouts during run: 5648 MB

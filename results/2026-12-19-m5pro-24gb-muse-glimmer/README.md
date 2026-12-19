@@ -30,12 +30,20 @@ Run: `scripts/run_muse_glimmer.sh` (the resident Qwen4 server was stopped for th
 
 Even at `low` the model reasons briefly before every answer (about 340 reasoning characters per question), so "off" is not free: 7 s per quiz question instead of a fraction of a second on Qwen4 with thinking off. llama.cpp 1.1.1 puts the `assistant to=self` channel into `reasoning_content`, the answer itself comes back clean.
 
-## KV cache is small
+## 128k context
 
-Only 13 of 52 layers use full attention; the other 39 are sliding-window (2048 tokens). At 32k the KV cache is 513 MiB in f16 (416 MiB global + 98 MiB SWA). By that ratio 128k would need about 1.7 GB, which should still fit next to the 14.2 GB of weights; this is an estimate, not measured here.
+Only 13 of 52 layers use full attention; the other 39 are sliding-window (2048 tokens), so KV stays small: 513 MiB at 32k, 1761 MiB at 128k (f16, about 13.6 KB per token). Second run with `-c 131072`, needle only:
+
+| Prompt | Needle | Time to first token | Prompt speed | Gen after |
+|---|---|---|---|---|
+| 52k | OK | 205 s | 255 t/s | 15.6 t/s |
+| 117k | OK | 554 s (9 min) | 211 t/s | 13.2 t/s |
+
+Metal: 14.2 GB weights + 1.8 GB KV + 0.3 GB compute = 16.3 GB of 18.2 GB, all layers on GPU. The machine is tight on memory at this size: 5.6 GB of swap and 19 GB of SSD page-ins during the run (macOS dropped clean weight pages and read them back), yet no speed cliff like Qwen4 Q2_K at 128k f16 (326 t/s, 42 GB swap). Beyond 128k was not tried.
 
 ## Takeaways
 
 1. UD-Q4_K_XL fits a 24 GB Mac fully on GPU with room left for context. Accuracy on this quiz is the best measured so far on this machine: 16/16 in both modes.
 2. It is dense, so it is 3x slower than Qwen4-35B-A3B Q2_K in generation (17 vs 55 t/s) and prompt processing (~280 vs ~930 t/s). For interactive use and long documents Qwen4 Q2_K stays faster; Muse Glimmer is the more accurate option when 17 t/s is enough.
-3. Do not run it next to another resident model: both together exceed the Metal limit.
+3. 128k context works with f16 KV: needle found at 117k tokens, but the first token takes 9 minutes.
+4. Do not run it next to another resident model: both together exceed the Metal limit.

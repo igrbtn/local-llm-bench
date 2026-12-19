@@ -13,7 +13,7 @@ Everything talks to an OpenAI-compatible endpoint, so the same suite runs agains
 | 2026-12-05 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B (Q2_K, Q4_K_M), Qwen3.8-27B MLX 4bit | [results/2026-12-05-m5pro-24gb](results/2026-12-05-m5pro-24gb/README.md) |
 | 2026-12-06 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B UD-Q4_K_XL and Q2_K on Magnitude (SSD expert streaming), drafters, context up to 256k | [results/2026-12-06-m5pro-24gb-magnitude](results/2026-12-06-m5pro-24gb-magnitude/README.md) |
 | 2026-12-09 | MacBook Pro M5 Pro, 24 GB | Qwen4-35B-A3B Q2_K with and without the Cyber refusal-removal LoRA: refusals, speed, quiz | [results/2026-12-09-m5pro-24gb-cyber-lora](results/2026-12-09-m5pro-24gb-cyber-lora/README.md) |
-| 2026-12-19 | MacBook Pro M5 Pro, 24 GB | Muse Glimmer 1.5 30B dense, UD-Q4_K_XL: 16/16 quiz at effort low and xhigh, 17 t/s, ~280 t/s prefill | [results/2026-12-19-m5pro-24gb-muse-glimmer](results/2026-12-19-m5pro-24gb-muse-glimmer/README.md) |
+| 2026-12-19 | MacBook Pro M5 Pro, 24 GB | Muse Glimmer 1.5 30B dense, UD-Q4_K_XL: 16/16 quiz at effort low and xhigh, 17 t/s, ~280 t/s prefill, needle OK at 117k | [results/2026-12-19-m5pro-24gb-muse-glimmer](results/2026-12-19-m5pro-24gb-muse-glimmer/README.md) |
 
 Short version for a 24 GB Mac: **Qwen4-35B-A3B Q2_K, 128k context, q8_0 KV cache** gives 41-55 t/s generation, ~770-930 t/s prompt processing and finds a needle at 126k tokens without swapping. On llama.cpp, Q4_K_M and anything past 128k do not fit into Metal memory and fall off a cliff.
 
